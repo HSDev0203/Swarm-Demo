@@ -1,29 +1,54 @@
-#include "raylib.h"
-#include <math.h>
+#include <raylib.h>
+#include <raymath.h> 
+#include <math.h> 
+#include <algorithm>
+#include <ranges>
+#include <iostream>
 
-std::pair<Vector2, float> nodes[] = {{{1, 1},0} ,{{2, 2}, 0}, {{5, 5}, 0}};
+const int cols{32};
+const int rows{32};
 
-Vector2 currentPosition = {0, 0};
 
-Vector2 goal = {10, 10};
+class Node 
+{
+private:
+    const int stepSize{32};
+public:
+    bool marked;
+    Vector2 position;
 
-float findDistance(Vector2 pos1, Vector2 pos2){
-    return sqrt(pow(pos2.x - pos1.x, 2) + pow(pos2.y - pos1.y, 2));
+    Node(bool pmarked, Vector2 pposition);
+    Node findNeighbors(Node nodeList[cols * rows]);
+    ~Node();
+};
+
+Node::Node(bool pmarked, Vector2 pposition)
+{
+    marked = pmarked;
+    position = pposition;
 }
 
-Vector2 pathFind(){
-    for(std::pair<Vector2, float> node : nodes){
-        node.second = findDistance(currentPosition, node.first) + findDistance(node.first, goal);
-    } 
+Node Node::findNeighbors(Node nodeList[cols * rows]){
+    for(Node node : nodeList){
+    }
 }
+
+Node::~Node()
+{
+}
+
 
 
 
 int main(void)
 {
+    
+
     const int screenWidth = 800;
     const int screenHeight = 450;
-
+    
+   
+   
     InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
 
     SetTargetFPS(60);
@@ -34,10 +59,7 @@ int main(void)
         BeginDrawing();
 
             ClearBackground(RAYWHITE);
-
-            DrawText("Congrats! You created your first window!", 190, 200, 20, LIGHTGRAY);
-
-        EndDrawing();
+       EndDrawing();
         //----------------------------------------------------------------------------------
     }
 
